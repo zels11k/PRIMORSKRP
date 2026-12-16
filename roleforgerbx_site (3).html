@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070910">
+<meta name="description" content="RoleForgeRBX — игровая студия и сообщество. Создаём миры, истории и проекты в Roblox.">
+<title>ROLEFORGERBX — We Forge Worlds</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#070910;--bg2:#0b0e18;--panel:#101522;--panel2:#141b2a;--white:#f5f7fb;
+ --muted:#8d98aa;--muted2:#687487;--line:rgba(255,255,255,.105);
+ --cyan:#8af4e7;--blue:#7998ff;--violet:#ad8cff;--pink:#ed9bca;
+ --mono:'DM Mono',monospace;--display:'Unbounded',sans-serif;--body:'Manrope',sans-serif;
+ --mx:50%;--my:50%;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--white);font-family:var(--body);line-height:1.65;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");mix-blend-mode:soft-light}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}
+::selection{background:var(--cyan);color:#061014}
+.cursor-glow{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:0;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(103,155,255,.09),transparent 68%);left:var(--mx);top:var(--my)}
+.grid-bg{position:fixed;inset:0;z-index:-3;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);background-size:70px 70px;mask-image:linear-gradient(to bottom,black,transparent 88%)}
+.ambient{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden}.orb{position:absolute;border-radius:50%;filter:blur(100px);opacity:.2;animation:drift 18s ease-in-out infinite alternate}.orb.a{width:460px;height:460px;background:#3258c9;top:-190px;left:-140px}.orb.b{width:400px;height:400px;background:#267d78;right:-170px;top:35%}.orb.c{width:360px;height:360px;background:#7041b8;bottom:-180px;left:35%;animation-delay:-8s}
+@keyframes drift{to{transform:translate(70px,55px) scale(1.15)}}
+.wrap{width:min(1200px,calc(100% - 48px));margin:auto;position:relative;z-index:1}
+.topline{height:30px;border-bottom:1px solid var(--line);font:10px var(--mono);letter-spacing:1.5px;color:#778398;display:flex;align-items:center;justify-content:space-between;text-transform:uppercase}
+.topline span:first-child{color:var(--cyan)}.topline .live{display:flex;align-items:center;gap:8px}.live i{width:6px;height:6px;border-radius:50%;background:#79edbd;box-shadow:0 0 12px #79edbd}
+.header{position:sticky;top:0;z-index:40;background:rgba(7,9,16,.72);backdrop-filter:blur(22px);border-bottom:1px solid rgba(255,255,255,.07)}
+.nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:28px}
+.brand{display:flex;align-items:center;gap:12px;min-width:220px}.brand-mark{height:39px;width:39px;display:grid;place-items:center;position:relative;background:linear-gradient(135deg,var(--cyan),#7696ff 55%,var(--violet));clip-path:polygon(0 0,100% 0,100% 72%,72% 100%,0 100%);color:#081019;font:800 13px var(--display);letter-spacing:-1px}.brand-name{font:700 13px var(--display);letter-spacing:1px}.brand-name span{color:var(--cyan)}
+.nav-links{display:flex;align-items:center;gap:27px}.nav-links a{font-size:11px;color:#a6afbd;font-weight:800;letter-spacing:.5px;transition:.2s}.nav-links a:hover,.nav-links a.active{color:var(--cyan)}
+.nav-right{display:flex;align-items:center;gap:14px}.nav-discord{font-size:11px;font-weight:800;letter-spacing:.5px;border:1px solid rgba(138,244,231,.35);padding:11px 15px;color:var(--cyan);transition:.25s}.nav-discord:hover{background:var(--cyan);color:#071014;box-shadow:0 0 25px #8af4e733}.menu{display:none;background:none;border:1px solid var(--line);padding:9px 12px}
+.hero{min-height:740px;display:flex;align-items:center;padding:80px 0 100px;position:relative}
+.hero-layout{display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:35px}
+.overline{display:flex;align-items:center;gap:12px;color:var(--cyan);font:10px var(--mono);letter-spacing:2px;text-transform:uppercase}.overline:before{content:"";width:35px;height:1px;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+.hero h1{font:600 clamp(48px,7vw,88px)/1.07 var(--display);letter-spacing:-5px;margin:27px 0 24px;max-width:760px}
+.hero h1 .line2{display:block;color:transparent;-webkit-text-stroke:1px rgba(245,247,251,.8);text-shadow:0 0 35px rgba(138,244,231,.08)}
+.hero h1 .accent{background:linear-gradient(100deg,var(--cyan),#92b4ff 55%,#c7a2ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-copy{max-width:550px;color:#9aa5b7;font-size:14px;line-height:1.9}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:14px 19px;font-size:11px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;border:1px solid var(--line);transition:.25s;position:relative;overflow:hidden}
+.btn:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent,rgba(255,255,255,.18),transparent);transform:translateX(-120%);transition:.6s}.btn:hover:after{transform:translateX(120%)}
+.btn-main{background:var(--cyan);color:#071014;border-color:var(--cyan);box-shadow:0 8px 35px #8af4e71c}.btn-main:hover{box-shadow:0 10px 40px #8af4e744;transform:translateY(-3px)}
+.btn-ghost{background:rgba(255,255,255,.025);color:var(--white)}.btn-ghost:hover{border-color:rgba(138,244,231,.45);transform:translateY(-3px)}
+.hero-meta{display:flex;gap:25px;margin-top:42px;padding-top:20px;border-top:1px solid var(--line);max-width:500px}
+.meta-item{display:flex;flex-direction:column;gap:3px}.meta-item strong{font:600 10px var(--mono);letter-spacing:1px}.meta-item small{font-size:9px;color:var(--muted2);letter-spacing:1px;text-transform:uppercase}
+.hero-art{height:520px;position:relative;display:grid;place-items:center;isolation:isolate}
+.art-halo{position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(91,151,255,.2),rgba(70,208,190,.07) 38%,transparent 70%);filter:blur(5px)}
+.art-ring{position:absolute;width:420px;height:420px;border:1px solid rgba(138,244,231,.19);border-radius:50%;transform:rotateX(68deg) rotateZ(-28deg);box-shadow:0 0 45px rgba(138,244,231,.08),inset 0 0 35px rgba(138,244,231,.05)}
+.art-ring.r2{width:330px;height:330px;border-color:rgba(173,140,255,.26);transform:rotateX(68deg) rotateZ(35deg)}
+.art-ring.r3{width:490px;height:490px;border-color:rgba(121,152,255,.14);transform:rotateX(68deg) rotateZ(80deg)}
+.monolith{width:225px;height:270px;position:relative;transform:rotate(-10deg) skewY(4deg);background:linear-gradient(140deg,rgba(40,70,94,.96),rgba(13,23,39,.98) 50%,rgba(44,34,76,.96));border:1px solid rgba(172,232,240,.42);box-shadow:28px 30px 90px #000b,0 0 70px rgba(94,206,210,.16),inset 0 0 45px rgba(109,171,255,.12);display:flex;align-items:center;justify-content:center;clip-path:polygon(0 0,100% 8%,100% 100%,0 91%)}
+.monolith:before{content:"";position:absolute;inset:12px;border:1px solid rgba(138,244,231,.22);clip-path:polygon(0 0,100% 8%,100% 100%,0 91%)}
+.monolith:after{content:"";position:absolute;bottom:15%;left:0;width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);box-shadow:0 0 20px var(--cyan)}
+.monolith-word{font:800 43px var(--display);letter-spacing:-6px;color:var(--cyan);text-shadow:0 0 30px #8af4e788;position:relative;z-index:1}
+.monolith-word small{display:block;text-align:center;font:10px var(--mono);letter-spacing:5px;color:#d9e8f6;margin-top:5px}
+.art-chip{position:absolute;border:1px solid rgba(255,255,255,.13);background:rgba(10,17,29,.78);backdrop-filter:blur(14px);padding:12px 15px;font:9px var(--mono);letter-spacing:1px;color:#b9c5d5;box-shadow:0 12px 35px #0005}
+.art-chip b{color:var(--cyan);font-weight:500}.chip-a{top:68px;right:5px}.chip-b{bottom:78px;left:0}.chip-c{top:45%;right:-5px}
+.scroll-hint{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;color:#667286;font:9px var(--mono);letter-spacing:2px;text-transform:uppercase}.scroll-hint:before{content:"";width:35px;height:1px;background:#667286}
+.ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;background:rgba(255,255,255,.015)}
+.ticker-track{display:flex;width:max-content;animation:marquee 35s linear infinite;padding:16px 0;gap:38px;color:#9aa6b8;font:10px var(--mono);letter-spacing:2px;text-transform:uppercase}.ticker-track span{display:flex;align-items:center;gap:38px}.ticker-track b{color:var(--cyan);font-weight:400}
+@keyframes marquee{to{transform:translateX(-50%)}}
+section.content-section{padding:115px 0;position:relative}
+.section-top{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:43px}
+.section-label{font:10px var(--mono);letter-spacing:2px;color:var(--cyan);text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.section-label:before{content:"";width:22px;height:1px;background:var(--cyan)}
+.section-title{font:600 clamp(30px,4.2vw,52px)/1.2 var(--display);letter-spacing:-2.5px;margin:14px 0 0;max-width:740px}
+.section-title em{font-style:normal;color:transparent;-webkit-text-stroke:1px rgba(245,247,251,.7)}
+.section-desc{max-width:420px;color:var(--muted);font-size:12px;line-height:1.9;margin:0}
+.about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+.about-main{padding:36px;background:linear-gradient(135deg,rgba(22,35,54,.96),rgba(13,18,30,.96));border:1px solid var(--line);position:relative;overflow:hidden;min-height:310px}
+.about-main:after{content:"RF";position:absolute;right:-15px;bottom:-100px;font:800 260px var(--display);letter-spacing:-30px;color:rgba(255,255,255,.025);pointer-events:none}
+.about-main .big-num{font:10px var(--mono);letter-spacing:2px;color:var(--cyan)}
+.about-main h3{font:500 27px/1.35 var(--display);max-width:520px;margin:34px 0 15px;letter-spacing:-1px}
+.about-main p{font-size:12px;color:var(--muted);max-width:530px;line-height:2}
+.about-stack{display:grid;gap:18px}
+.about-mini{border:1px solid var(--line);background:rgba(16,21,34,.8);padding:25px;display:flex;gap:17px;align-items:flex-start}
+.mini-icon{width:40px;height:40px;flex:0 0 40px;border:1px solid rgba(138,244,231,.2);display:grid;place-items:center;color:var(--cyan);font-size:17px}
+.about-mini h4{margin:0 0 5px;font-size:12px}.about-mini p{margin:0;color:var(--muted);font-size:11px;line-height:1.8}
+.project-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.project{border:1px solid var(--line);background:#0d121e;overflow:hidden;transition:.35s;position:relative}
+.project:hover{transform:translateY(-7px);border-color:rgba(138,244,231,.36);box-shadow:0 25px 65px #0006}
+.project-visual{height:270px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#142a3b,#101728 58%,#251b3d)}
+.project-visual:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0d121e 0%,transparent 60%),repeating-linear-gradient(115deg,transparent 0 40px,rgba(255,255,255,.025) 41px 42px)}
+.project-visual:after{content:"";position:absolute;width:310px;height:310px;border:1px solid rgba(138,244,231,.24);border-radius:50%;box-shadow:0 0 0 35px rgba(138,244,231,.035),0 0 0 75px rgba(138,244,231,.025),0 0 75px rgba(138,244,231,.1)}
+.project-visual.alt{background:linear-gradient(145deg,#242039,#14192d 55%,#3a2344)}
+.project-visual.alt:after{border-color:rgba(190,147,255,.3);box-shadow:0 0 0 35px rgba(190,147,255,.04),0 0 0 75px rgba(190,147,255,.025),0 0 75px rgba(190,147,255,.13)}
+.project-logo{position:relative;z-index:1;font:700 clamp(27px,4vw,48px) var(--display);letter-spacing:-3px;text-shadow:0 10px 40px #000;transform:skewY(-5deg)}
+.project-logo span{color:var(--cyan)}.project-visual.alt .project-logo span{color:#c6a4ff}
+.project-index{position:absolute;z-index:2;top:20px;left:22px;font:10px var(--mono);color:#a7b3c5;letter-spacing:2px}
+.project-status{position:absolute;z-index:2;top:18px;right:18px;border:1px solid rgba(138,244,231,.3);padding:6px 9px;color:var(--cyan);font:9px var(--mono);letter-spacing:1px;background:#08121dbb}
+.project-body{padding:26px 28px 28px}.project-category{font:9px var(--mono);letter-spacing:2px;color:var(--cyan);text-transform:uppercase}
+.project-body h3{font:500 22px var(--display);letter-spacing:-1px;margin:10px 0}
+.project-body p{color:var(--muted);font-size:11px;line-height:1.9;min-height:64px}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0}.tags span{font:9px var(--mono);color:#a9b5c7;border:1px solid var(--line);padding:5px 8px}
+.project-link{border-top:1px solid var(--line);padding-top:16px;display:flex;justify-content:space-between;align-items:center;color:var(--cyan);font:10px var(--mono);letter-spacing:1px;text-transform:uppercase}
+.project-link span:last-child{font-size:18px;transition:.2s}.project:hover .project-link span:last-child{transform:translate(4px,-3px)}
+.project-note{margin-top:20px;color:var(--muted2);font:10px var(--mono);letter-spacing:.5px}
+.community-panel{border:1px solid var(--line);background:linear-gradient(115deg,#111a2a,#101321);padding:35px;position:relative;overflow:hidden}
+.community-panel:after{content:"CONNECT";position:absolute;right:-25px;bottom:-55px;font:800 100px var(--display);color:rgba(255,255,255,.025);letter-spacing:-8px}
+.social-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;position:relative;z-index:1}
+.social{padding:22px 18px;border:1px solid var(--line);background:rgba(255,255,255,.025);transition:.25s;min-height:145px;display:flex;flex-direction:column;justify-content:space-between}
+.social:hover{background:rgba(138,244,231,.07);border-color:rgba(138,244,231,.4);transform:translateY(-4px)}
+.social-top{display:flex;justify-content:space-between;align-items:center}.social-icon{font-size:22px;color:var(--cyan)}.social-arrow{color:#748197;font-size:18px}
+.social strong{display:block;font:500 14px var(--display);margin-top:20px}.social small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.rules-wrap{border:1px solid var(--line);background:rgba(12,17,28,.8)}
+.rules-head{padding:25px 28px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;align-items:center}
+.rules-head p{margin:5px 0 0;color:var(--muted);font-size:11px}.rules-count{font:10px var(--mono);color:var(--cyan);letter-spacing:1px}
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--line);overflow:auto}
+.tab{padding:17px 22px;background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);font-size:10px;font-weight:800;white-space:nowrap;cursor:pointer;transition:.2s}
+.tab:hover{color:white}.tab.active{color:var(--cyan);border-color:var(--cyan);background:rgba(138,244,231,.045)}
+.rule-panel{display:none;padding:17px 20px 22px}.rule-panel.active{display:block}
+.rule-list{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.rule{border:1px solid rgba(255,255,255,.075);background:rgba(255,255,255,.018);padding:15px 16px}
+.rule summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:11px;font-weight:800}
+.rule summary::-webkit-details-marker{display:none}.rule summary:after{content:"+";font:16px var(--mono);color:var(--cyan)}.rule[open] summary:after{content:"−"}
+.rule p{font-size:10px;color:#aab5c5;line-height:1.8;margin:12px 0 0}.rule .punish{color:#f0a8ae}
+.general-list{padding:15px 22px;color:#aab5c5;font-size:11px;line-height:2}.general-list li{padding:5px 0}
+.rule-foot{padding:15px 27px;border-top:1px solid var(--line);font-size:10px;color:var(--muted)}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.faq-item{border:1px solid var(--line);background:rgba(16,21,34,.7);padding:21px 23px}
+.faq-item strong{font-size:11px}.faq-item p{margin:8px 0 0;color:var(--muted);font-size:10px;line-height:1.9}
+.join{padding:70px 0 110px}.join-card{border:1px solid rgba(138,244,231,.25);background:radial-gradient(ellipse at 80% 10%,rgba(138,244,231,.12),transparent 40%),linear-gradient(120deg,#132238,#151426);padding:52px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:30px}
+.join-card:after{content:"RF";position:absolute;right:23%;top:-120px;font:800 330px var(--display);color:rgba(255,255,255,.025);pointer-events:none}
+.join-card h2{font:600 clamp(27px,4vw,43px)/1.2 var(--display);letter-spacing:-2px;margin:0 0 12px;max-width:620px;position:relative;z-index:1}
+.join-card p{color:var(--muted);font-size:11px;margin:0;position:relative;z-index:1}
+.join-card .btn{flex-shrink:0;z-index:1}
+.footer{border-top:1px solid var(--line);padding:27px 0 35px;background:rgba(4,6,11,.6)}
+.footer-top{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-bottom:25px;border-bottom:1px solid var(--line)}
+.footer-tag{color:var(--muted);font:9px var(--mono);letter-spacing:1.3px;text-transform:uppercase;margin-top:9px}
+.footer-links{display:flex;gap:20px;font-size:10px;color:#a3afbf}.footer-links a:hover{color:var(--cyan)}
+.footer-bottom{padding-top:20px;display:flex;justify-content:space-between;gap:15px;color:#667286;font:9px var(--mono);letter-spacing:.5px}
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:translateY(0)}
+.backtop{position:fixed;right:24px;bottom:24px;width:42px;height:42px;border:1px solid rgba(138,244,231,.3);background:#0d1724;color:var(--cyan);display:grid;place-items:center;z-index:30;opacity:0;pointer-events:none;transition:.25s;cursor:pointer}.backtop.show{opacity:1;pointer-events:auto}.backtop:hover{background:var(--cyan);color:#071014}
+@media(max-width:900px){.nav-links{gap:15px}.nav-links a{font-size:10px}.brand{min-width:auto}.hero-layout{grid-template-columns:1fr  .8fr;gap:10px}.hero-art{transform:scale(.85)}.about-grid{grid-template-columns:1fr}.about-stack{grid-template-columns:1fr 1fr}.section-top{align-items:flex-start;flex-direction:column}.section-desc{max-width:600px}}
+@media(max-width:700px){.wrap{width:calc(100% - 32px)}.topline{font-size:8px}.nav{height:68px}.nav-links{display:none;position:absolute;top:68px;left:0;right:0;background:rgba(7,9,16,.97);padding:22px 25px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.nav-links.open{display:flex}.nav-right .nav-discord{display:none}.menu{display:block}.hero{padding:60px 0 70px;min-height:0}.hero-layout{grid-template-columns:1fr}.hero h1{font-size:clamp(43px,12vw,67px);letter-spacing:-3px}.hero-copy{font-size:12px}.hero-art{height:350px;transform:scale(.82);margin-top:-5px}.scroll-hint{display:none}section.content-section{padding:75px 0}.project-grid,.rule-list,.faq-grid{grid-template-columns:1fr}.project-visual{height:220px}.social-grid{grid-template-columns:1fr}.social{min-height:100px;flex-direction:row;align-items:center}.social strong{margin-top:0}.social .social-copy{flex:1}.community-panel{padding:17px}.rules-head{padding:20px;align-items:flex-start;flex-direction:column}.rule-panel{padding:12px}.tab{padding:14px 15px}.join-card{padding:32px 25px;align-items:flex-start;flex-direction:column}.join-card:after{right:-50px;top:-40px;font-size:220px}.footer-top,.footer-bottom{align-items:flex-start;flex-direction:column}.footer-links{flex-wrap:wrap}.hero-meta{gap:14px}.meta-item strong{font-size:9px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="grid-bg"></div><div class="ambient"><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div></div><div class="cursor-glow" id="cursorGlow"></div>
+<div class="topline wrap"><span>INDEPENDENT CREATIVE TEAM / ROBLOX</span><span class="live"><i></i> BUILDING THE NEXT WORLD</span></div>
+<header class="header"><div class="wrap nav">
+<a class="brand" href="#home"><span class="brand-mark">RF</span><span class="brand-name">ROLEFORGE<span>RBX</span></span></a>
+<nav class="nav-links" id="navLinks"><a href="#about">О КОМАНДЕ</a><a href="#projects">ПРОЕКТЫ</a><a href="#community">СООБЩЕСТВО</a><a href="#rules">ПРАВИЛА</a><a href="#faq">FAQ</a></nav>
+<div class="nav-right"><a class="nav-discord" href="https://discord.gg/D83CgccB58" target="_blank" rel="noopener">JOIN COMMUNITY ↗</a><button class="menu" id="menuBtn" aria-label="Открыть меню">☰</button></div>
+</div></header>
+<main id="home">
+<section class="hero"><div class="wrap hero-layout">
+<div class="hero-text">
+<div class="overline">WE FORGE WORLDS — SINCE DAY ONE</div>
+<h1>МЫ СОЗДАЁМ<br><span class="line2">МИРЫ.</span><span class="accent">ТЫ ПИШЕШЬ ИСТОРИЮ.</span></h1>
+<p class="hero-copy">RoleForgeRBX — независимая команда и игровое сообщество. Мы превращаем идеи в проекты, создаём атмосферные игровые миры и объединяем людей, которым хочется делать нечто большее.</p>
+<div class="hero-actions"><a class="btn btn-main" href="#projects">ИССЛЕДОВАТЬ ПРОЕКТЫ <span>↘</span></a><a class="btn btn-ghost" href="https://discord.gg/D83CgccB58" target="_blank" rel="noopener">ПРИСОЕДИНИТЬСЯ ↗</a></div>
+<div class="hero-meta"><div class="meta-item"><strong>01 / CREATE</strong><small>Создаём</small></div><div class="meta-item"><strong>02 / DEVELOP</strong><small>Развиваем</small></div><div class="meta-item"><strong>03 / CONNECT</strong><small>Объединяем</small></div></div>
+</div>
+<div class="hero-art" aria-label="Фирменная графика RoleForgeRBX"><div class="art-halo"></div><div class="art-ring"></div><div class="art-ring r2"></div><div class="art-ring r3"></div><div class="monolith"><div class="monolith-word">RF<small>STUDIO</small></div></div><div class="art-chip chip-a">ROLEFORGE / <b>001</b><br>CREATIVE DIVISION</div><div class="art-chip chip-b">STATUS: <b>CREATING</b><br>IDEAS INTO REALITY</div><div class="art-chip chip-c">✦ <b>ROBLOX</b> UNIVERSE</div></div>
+</div><div class="scroll-hint">SCROLL TO EXPLORE</div></section>
+<div class="ticker"><div class="ticker-track"><span>ROLEPLAY <b>✳</b> GAME DEVELOPMENT <b>✳</b> COMMUNITY <b>✳</b> STORYTELLING <b>✳</b> ROBLOX <b>✳</b></span><span>ROLEPLAY <b>✳</b> GAME DEVELOPMENT <b>✳</b> COMMUNITY <b>✳</b> STORYTELLING <b>✳</b> ROBLOX <b>✳</b></span></div></div>
+
+<section class="content-section" id="about"><div class="wrap">
+<div class="section-top reveal"><div><div class="section-label">01 / WHO WE ARE</div><h2 class="section-title">НЕ ПРОСТО КОМАНДА.<br><em>ЦЕЛАЯ ВСЕЛЕННАЯ ИДЕЙ.</em></h2></div><p class="section-desc">Мы верим, что сильный проект начинается с идеи, но становится настоящим благодаря людям, которые вкладывают в него время, талант и характер.</p></div>
+<div class="about-grid reveal">
+<div class="about-main"><div class="big-num">ROLEFORGERBX / OUR PHILOSOPHY</div><h3>Создавать проекты, в которые хочется возвращаться.</h3><p>Для нас важны не только механики и визуальная часть. Мы уделяем внимание атмосфере, деталям, истории и сообществу вокруг каждого проекта. Мы открыты к новым идеям, инициативе и конструктивной обратной связи.</p></div>
+<div class="about-stack">
+<div class="about-mini"><div class="mini-icon">⌘</div><div><h4>Разработка</h4><p>Игровые системы, механики, дизайн и постоянное развитие.</p></div></div>
+<div class="about-mini"><div class="mini-icon">◈</div><div><h4>Атмосфера</h4><p>Продуманные миры, ролевые ситуации и собственные истории.</p></div></div>
+<div class="about-mini"><div class="mini-icon">◎</div><div><h4>Сообщество</h4><p>Игроки, авторы и разработчики — вместе создаём движение.</p></div></div>
+<div class="about-mini"><div class="mini-icon">✳</div><div><h4>Качество</h4><p>Работаем над деталями и стремимся становиться лучше.</p></div></div>
+</div></div>
+</div></section>
+
+<section class="content-section" id="projects"><div class="wrap">
+<div class="section-top reveal"><div><div class="section-label">02 / SELECTED PROJECTS</div><h2 class="section-title">МИРЫ, КОТОРЫЕ<br><em>МЫ СОЗДАЁМ.</em></h2></div><p class="section-desc">Каждый проект — отдельная идея, собственный характер и пространство для историй. Познакомься с нашими направлениями.</p></div>
+<div class="project-grid">
+<article class="project reveal"><div class="project-visual"><span class="project-index">PROJECT / 001</span><span class="project-status">CORE PROJECT</span><div class="project-logo">PRIMORSK<span>RP</span></div></div><div class="project-body"><div class="project-category">ROBLOX / ROLEPLAY EXPERIENCE</div><h3>PrimorskRP</h3><p>Ролевой проект в Roblox, где игроки создают собственные истории, взаимодействуют друг с другом и становятся частью живого игрового города.</p><div class="tags"><span>ROLEPLAY</span><span>ROBLOX</span><span>OPEN WORLD</span><span>COMMUNITY</span></div><a class="project-link" href="https://discord.gg/D83CgccB58" target="_blank" rel="noopener"><span>СЛЕДИТЬ ЗА ПРОЕКТОМ</span><span>↗</span></a></div></article>
+<article class="project reveal"><div class="project-visual alt"><span class="project-index">PROJECT / 002</span><span class="project-status">STORY UNIVERSE</span><div class="project-logo">ПОСЛЕДНЯЯ<br><span>СМЕНА</span></div></div><div class="project-body"><div class="project-category">PRIMORSKRP / STORY SERIES</div><h3>«Последняя смена»</h3><p>Сюжетный сериал из 10 эпизодов во вселенной PrimorskRP: комедийное начало, криминальная драма и эмоциональный финал.</p><div class="tags"><span>10 EPISODES</span><span>STORY</span><span>ROLEPLAY</span><span>VIDEO</span></div><a class="project-link" href="https://www.youtube.com/@RoleForgeRBX" target="_blank" rel="noopener"><span>СМОТРЕТЬ НА YOUTUBE</span><span>↗</span></a></div></article>
+</div><div class="project-note">MORE WORLDS ARE IN THE MAKING — НОВЫЕ ПРОЕКТЫ БУДУТ АНОНСИРОВАНЫ В НАШИХ КАНАЛАХ.</div>
+</div></section>
+
+<section class="content-section" id="community"><div class="wrap">
+<div class="section-top reveal"><div><div class="section-label">03 / STAY CONNECTED</div><h2 class="section-title">БУДЬ ВНУТРИ<br><em>НАШЕГО ДВИЖЕНИЯ.</em></h2></div><p class="section-desc">Новости, закулисье разработки, новые видео и общение с участниками. Выбирай удобную платформу и оставайся на связи.</p></div>
+<div class="community-panel reveal"><div class="social-grid">
+<a class="social" href="https://discord.gg/D83CgccB58" target="_blank" rel="noopener"><div class="social-top"><span class="social-icon">◉</span><span class="social-arrow">↗</span></div><div><strong>DISCORD</strong><small>Главное сообщество · Новости · Общение</small></div></a>
+<a class="social" href="https://www.youtube.com/@RoleForgeRBX" target="_blank" rel="noopener"><div class="social-top"><span class="social-icon">▶</span><span class="social-arrow">↗</span></div><div><strong>YOUTUBE</strong><small>Трейлеры · Видео · Dev-Log</small></div></a>
+<a class="social" href="https://www.tiktok.com/@roleforgerbx" target="_blank" rel="noopener"><div class="social-top"><span class="social-icon">♪</span><span class="social-arrow">↗</span></div><div><strong>TIKTOK</strong><small>Короткие ролики · Моменты · Анонсы</small></div></a>
+</div></div>
+</div></section>
+
+<section class="content-section" id="rules"><div class="wrap">
+<div class="section-top reveal"><div><div class="section-label">04 / COMMUNITY GUIDELINES</div><h2 class="section-title">ПРАВИЛА<br><em>ROLEFORGERBX.</em></h2></div><p class="section-desc">Уважение, честная игра и ответственность — основа комфортного сообщества. Ознакомься с правилами перед участием.</p></div>
+<div class="rules-wrap reveal">
+<div class="rules-head"><div><strong style="font:500 14px var(--display)">📜 Кодекс сообщества</strong><p>Правила Discord-сервера и игрового проекта. Незнание правил не освобождает от ответственности.</p></div><div class="rules-count">3 ГЛАВЫ / 25 ПУНКТОВ</div></div>
+<div class="tabs" role="tablist"><button class="tab active" data-tab="discord" role="tab" aria-selected="true">ГЛАВА I — DISCORD</button><button class="tab" data-tab="game" role="tab" aria-selected="false">ГЛАВА II — ИГРА</button><button class="tab" data-tab="general" role="tab" aria-selected="false">ГЛАВА III — ОБЩИЕ</button></div>
+<div class="rule-panel active" id="discord" role="tabpanel"><div class="rule-list">
+<details class="rule"><summary>1.1. Оскорбления и травля</summary><p>Запрещены угрозы, унижения, провокации и травля участников.</p><p class="punish">Наказание: предупреждение / мут от 30 минут до 24 часов / бан от 1 дня.</p></details>
+<details class="rule"><summary>1.2. Спам и флуд</summary><p>Запрещены повторяющиеся сообщения, бессмысленный флуд и злоупотребление упоминаниями.</p><p class="punish">Наказание: предупреждение / мут от 15 минут до 6 часов.</p></details>
+<details class="rule"><summary>1.3. Реклама</summary><p>Запрещена реклама сторонних проектов и серверов без разрешения администрации.</p><p class="punish">Наказание: мут от 6 часов / бан от 3 дней.</p></details>
+<details class="rule"><summary>1.4. Запрещённый контент</summary><p>Запрещено публиковать материалы 18+, шокирующий контент и материалы, нарушающие правила Discord.</p><p class="punish">Наказание: бан от 7 дней до перманентного.</p></details>
+<details class="rule"><summary>1.5. Разжигание конфликтов</summary><p>Запрещено намеренно провоцировать ссоры и мешать общению.</p><p class="punish">Наказание: предупреждение / мут до 24 часов / бан от 1 дня.</p></details>
+<details class="rule"><summary>1.6. Обход наказаний</summary><p>Запрещено обходить мут или бан через дополнительные аккаунты.</p><p class="punish">Наказание: бан от 7 дней до перманентного.</p></details>
+<details class="rule"><summary>1.7. Ложные жалобы</summary><p>Запрещено предоставлять поддельные доказательства и намеренно вводить администрацию в заблуждение.</p><p class="punish">Наказание: предупреждение / мут / бан от 1 до 7 дней.</p></details>
+<details class="rule"><summary>1.8. Личные данные</summary><p>Запрещено распространять чужую личную информацию без согласия владельца.</p><p class="punish">Наказание: бан от 7 дней до перманентного.</p></details>
+<details class="rule"><summary>1.9. Выдача себя за администрацию</summary><p>Запрещено представляться сотрудником проекта без соответствующих полномочий.</p><p class="punish">Наказание: бан от 3 до 30 дней.</p></details>
+</div></div>
+<div class="rule-panel" id="game" role="tabpanel"><div class="rule-list">
+<details class="rule"><summary>2.1. Читы и эксплойты</summary><p>Запрещено использовать сторонние программы, скрипты и любые способы получения нечестного преимущества.</p><p class="punish">Наказание: бан от 7 дней до перманентного.</p></details>
+<details class="rule"><summary>2.2. Использование багов</summary><p>Запрещено намеренно использовать ошибки игры для получения преимуществ.</p><p class="punish">Наказание: сброс полученной выгоды / бан от 1 до 14 дней.</p></details>
+<details class="rule"><summary>2.3. NonRP</summary><p>Запрещено совершать действия, нарушающие логику и реалистичность ролевого процесса.</p><p class="punish">Наказание: предупреждение / кик / бан от 1 до 3 дней.</p></details>
+<details class="rule"><summary>2.4. PowerGaming (PG)</summary><p>Запрещено совершать нереалистичные действия, игнорируя возможности персонажа.</p><p class="punish">Наказание: предупреждение / бан от 1 до 3 дней.</p></details>
+<details class="rule"><summary>2.5. MetaGaming (MG)</summary><p>Запрещено использовать информацию, полученную вне игры, в ролевых ситуациях.</p><p class="punish">Наказание: предупреждение / бан от 1 до 3 дней.</p></details>
+<details class="rule"><summary>2.6. Random DeathMatch (RDM)</summary><p>Запрещено нападать или убивать игроков без ролевой причины.</p><p class="punish">Наказание: предупреждение / бан от 1 до 5 дней.</p></details>
+<details class="rule"><summary>2.7. Vehicle DeathMatch (VDM)</summary><p>Запрещено намеренно сбивать игроков транспортом без ролевой причины.</p><p class="punish">Наказание: предупреждение / бан от 1 до 5 дней.</p></details>
+<details class="rule"><summary>2.8. Уход от RP</summary><p>Запрещено намеренно выходить из игры или уклоняться от участия в ролевой ситуации.</p><p class="punish">Наказание: предупреждение / бан от 1 до 3 дней.</p></details>
+<details class="rule"><summary>2.9. Обман игроков</summary><p>Запрещено мошенничество и присвоение имущества других участников обманным путём.</p><p class="punish">Наказание: возврат имущества при возможности / бан от 3 до 14 дней.</p></details>
+<details class="rule"><summary>2.10. Помеха игровому процессу</summary><p>Запрещено срывать мероприятия, собеседования и намеренно мешать другим игрокам.</p><p class="punish">Наказание: предупреждение / кик / бан от 1 до 5 дней.</p></details>
+</div></div>
+<div class="rule-panel" id="general" role="tabpanel"><ol class="general-list"><li>Администрация вправе выбирать меру наказания с учётом тяжести нарушения и его повторности.</li><li>За повторные нарушения срок наказания может быть увеличен.</li><li>За особо тяжёлые нарушения допускается перманентная блокировка без предварительных предупреждений.</li><li>Запрещено мешать работе администрации и намеренно вводить её в заблуждение.</li><li>Каждый участник имеет право обжаловать наказание через тикет в категории «Апелляция».</li><li>Администрация обязана рассматривать нарушения объективно и опираться на доказательства.</li></ol></div>
+<div class="rule-foot">💙 RoleForgeRBX — уважай участников, соблюдай правила и создавай качественную ролевую атмосферу!</div>
+</div></div></section>
+
+<section class="content-section" id="faq"><div class="wrap">
+<div class="section-top reveal"><div><div class="section-label">05 / QUESTIONS</div><h2 class="section-title">ЕСТЬ ВОПРОСЫ?<br><em>МЫ ОТВЕТИМ.</em></h2></div><p class="section-desc">Коротко собрали ответы на вопросы, которые могут возникнуть у новых участников сообщества.</p></div>
+<div class="faq-grid reveal">
+<div class="faq-item"><strong>Как следить за новостями?</strong><p>Вступи в Discord и подпишись на YouTube и TikTok — там появляются анонсы, обновления и материалы о проектах.</p></div>
+<div class="faq-item"><strong>Можно ли попасть в команду?</strong><p>Следи за объявлениями в официальном Discord. При открытии набора там будут опубликованы условия и порядок подачи заявки.</p></div>
+<div class="faq-item"><strong>Куда сообщить о проблеме?</strong><p>Используй тикет-систему на Discord-сервере. Опиши ситуацию подробно и приложи имеющиеся доказательства.</p></div>
+<div class="faq-item"><strong>Где узнать о проектах?</strong><p>На этой странице и в официальных социальных сетях RoleForgeRBX.</p></div>
+</div></div></section>
+
+<section class="join"><div class="wrap"><div class="join-card reveal"><div><div class="section-label">YOUR STORY STARTS HERE</div><h2>СЛЕДУЮЩАЯ ИСТОРИЯ МОЖЕТ НАЧАТЬСЯ С ТЕБЯ.</h2><p>Присоединяйся к RoleForgeRBX. Увидимся внутри сообщества.</p></div><a class="btn btn-main" href="https://discord.gg/D83CgccB58" target="_blank" rel="noopener">ВОЙТИ В DISCORD ↗</a></div></div></section>
+</main>
+<footer class="footer"><div class="wrap"><div class="footer-top"><div><a class="brand" href="#home"><span class="brand-mark">RF</span><span class="brand-name">ROLEFORGE<span>RBX</span></span></a><div class="footer-tag">FORGED WITH IDEAS. BUILT WITH PEOPLE.</div></div><div class="footer-links"><a href="https://discord.gg/D83CgccB58" target="_blank" rel="noopener">DISCORD ↗</a><a href="https://www.youtube.com/@RoleForgeRBX" target="_blank" rel="noopener">YOUTUBE ↗</a><a href="https://www.tiktok.com/@roleforgerbx" target="_blank" rel="noopener">TIKTOK ↗</a></div></div><div class="footer-bottom"><span>© <span id="year"></span> ROLEFORGERBX. ALL RIGHTS RESERVED.</span><span>DESIGNED TO CREATE WORLDS.</span></div></div></footer>
+<button class="backtop" id="backtop" aria-label="Наверх">↑</button>
+<script>
+const menuBtn=document.getElementById('menuBtn'),navLinks=document.getElementById('navLinks');
+menuBtn.addEventListener('click',()=>navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
+document.querySelectorAll('.tab').forEach(tab=>tab.addEventListener('click',()=>{
+ document.querySelectorAll('.tab').forEach(t=>{t.classList.remove('active');t.setAttribute('aria-selected','false')});
+ document.querySelectorAll('.rule-panel').forEach(p=>p.classList.remove('active'));
+ tab.classList.add('active');tab.setAttribute('aria-selected','true');document.getElementById(tab.dataset.tab).classList.add('active');
+}));
+document.getElementById('year').textContent=new Date().getFullYear();
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+const backtop=document.getElementById('backtop');window.addEventListener('scroll',()=>backtop.classList.toggle('show',window.scrollY>600));backtop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+if(matchMedia('(pointer:fine)').matches){window.addEventListener('pointermove',e=>{document.documentElement.style.setProperty('--mx',e.clientX+'px');document.documentElement.style.setProperty('--my',e.clientY+'px')})}
+const sections=[...document.querySelectorAll('main section[id]')];const links=[...document.querySelectorAll('.nav-links a')];
+window.addEventListener('scroll',()=>{let current='';sections.forEach(s=>{if(window.scrollY>=s.offsetTop-150)current=s.id});links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+current))});
+</script>
+</body></html>
